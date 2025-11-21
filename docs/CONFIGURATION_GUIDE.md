@@ -27,6 +27,7 @@ ValueCell supports multiple LLM providers. Choose at least one:
 | **SiliconFlow** | [siliconflow.cn](https://www.siliconflow.cn/)       |
 | **Google**      | [ai.google.dev](https://ai.google.dev/)             |
 | **OpenAI**      | [platform.openai.com](https://platform.openai.com/) |
+| **LM Studio**   | [lmstudio.ai](https://lmstudio.ai/) (local, no key needed) |
 
 ### Step 2: Configure .env File
 
@@ -77,6 +78,7 @@ python/
 │   ├── providers/
 │   │   ├── openrouter.yaml           # OpenRouter provider config
 │   │   ├── siliconflow.yaml          # SiliconFlow provider config
+│   │   ├── lmstudio.yaml             # LM Studio provider config
 │   │   └── other_provider.yaml
 │   ├── agents/
 │   │   ├── super_agent.yaml          # Super Agent configuration
@@ -186,6 +188,9 @@ models:
     google:
       config_file: "providers/google.yaml"
       api_key_env: "GOOGLE_API_KEY"
+    lmstudio:
+      config_file: "providers/lmstudio.yaml"
+      api_key_env: "LM_STUDIO_API_KEY"
 
 # Agent registry
 agents:
@@ -315,7 +320,11 @@ The selection logic is implemented in `python/valuecell/config/manager.py`:
 1. OpenRouter
 2. SiliconFlow
 3. Google
-4. Other configured providers
+4. OpenAI
+5. OpenAI-Compatible
+6. LM Studio
+7. Azure
+8. Other configured providers
 
 Override this with an environment variable:
 
@@ -403,6 +412,14 @@ SILICONFLOW_API_KEY=sk-xxxxxxxxxxxxx
 
 # Google
 GOOGLE_API_KEY=AIzaSyDxxxxxxxxxxxxx
+
+# OpenAI
+OPENAI_API_KEY=sk-xxxxxxxxxxxxx
+
+# LM Studio (local open-source models)
+# Note: Any non-empty string works as the API key for local servers
+LM_STUDIO_BASE_URL=http://127.0.0.1:1234/v1
+LM_STUDIO_API_KEY=lm-studio-local
 
 # Azure OpenAI (if using Azure provider)
 AZURE_OPENAI_API_KEY=xxxxxxxxxxxxx

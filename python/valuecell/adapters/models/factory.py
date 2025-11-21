@@ -490,6 +490,7 @@ class ModelFactory:
         "siliconflow": SiliconFlowProvider,
         "openai": OpenAIProvider,
         "openai-compatible": OpenAICompatibleProvider,
+        "lmstudio": OpenAICompatibleProvider,
     }
 
     def __init__(self, config_manager: Optional[ConfigManager] = None):
