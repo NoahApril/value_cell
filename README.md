@@ -113,7 +113,9 @@ For optimal performance and streamlined development, we recommend installing the
 
 ## Configuration
 
-More detailed configuration information can be found at [CONFIGURATION_GUIDE](./docs/CONFIGURATION_GUIDE.md)
+More detailed configuration information can be found at:
+- [CONFIGURATION_GUIDE](./docs/CONFIGURATION_GUIDE.md) - Complete configuration reference
+- [LM Studio Setup (de)](./docs/LM_STUDIO_SETUP.md) - Local LM Studio setup guide (German)
 
 ### Model Providers
 Configure your preferred model providers by editing the `.env` file:
