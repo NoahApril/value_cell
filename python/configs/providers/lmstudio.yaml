@@ -1,0 +1,87 @@
+# ============================================
+# LM Studio Provider Configuration
+# ============================================
+# This configuration supports locally hosted LM Studio servers
+# that expose an OpenAI-compatible API.
+#
+# LM Studio is a cross-platform application that allows you to run
+# open-source language models locally on your machine without relying
+# on external APIs.
+#
+# Usage:
+#   1. Download and start LM Studio from https://lmstudio.ai/
+#   2. Load a model in LM Studio (e.g., Mistral, Llama, etc.)
+#   3. Start the local server on the default port 1234
+#   4. Set LM_STUDIO_BASE_URL if using a non-default port or remote server
+#   5. Set PRIMARY_PROVIDER=lmstudio to use LM Studio as primary
+#
+# Examples:
+#
+#   # Local server (default)
+#   export LM_STUDIO_BASE_URL=http://127.0.0.1:1234/v1
+#   export LM_STUDIO_API_KEY=lm-studio-local
+#   export PRIMARY_PROVIDER=lmstudio
+#
+#   # Remote LM Studio server
+#   export LM_STUDIO_BASE_URL=http://192.168.1.100:1234/v1
+#   export LM_STUDIO_API_KEY=your-key
+#   export PRIMARY_PROVIDER=lmstudio
+
+name: "LM Studio"
+provider_type: "lmstudio"
+
+enabled: true
+
+# Connection Configuration
+connection:
+  # Local LM Studio server (default)
+  base_url: "${LM_STUDIO_BASE_URL:http://127.0.0.1:1234/v1}"
+  api_key_env: "LM_STUDIO_API_KEY"
+
+# Default model if none specified
+# Note: The actual model must be loaded in LM Studio
+# Common models: mistral-7b, llama-2-7b-chat, neural-chat-7b-v3-1, etc.
+default_model: "local-model"
+
+# Model Parameters Defaults
+# Note: Tuned for local inference performance
+defaults:
+  temperature: 0.7
+  max_tokens: 2048
+  top_p: 0.95
+
+# Available Models
+# These are example models commonly used with LM Studio
+# You should update this list based on which models you have loaded
+models:
+  - id: "local-model"
+    name: "Local Model"
+    context_length: 4096
+    description: "Default model loaded in LM Studio"
+  
+  - id: "mistral-7b"
+    name: "Mistral 7B"
+    context_length: 8192
+    description: "Mistral 7B model - fast and efficient"
+  
+  - id: "llama-2-7b-chat"
+    name: "Llama 2 7B Chat"
+    context_length: 4096
+    description: "Llama 2 7B Chat model optimized for conversation"
+  
+  - id: "neural-chat-7b-v3-1"
+    name: "Neural Chat 7B V3.1"
+    context_length: 4096
+    description: "Neural Chat 7B V3.1 model fine-tuned for chat"
+  
+  - id: "phi-2"
+    name: "Phi 2"
+    context_length: 2048
+    description: "Microsoft's Phi-2 model - lightweight and efficient"
+
+# ============================================
+# Embedding Models Configuration
+# ============================================
+# Note: LM Studio does not currently support embeddings through the API.
+# If you need embeddings, consider using a different provider
+# or a specialized local embedding service.

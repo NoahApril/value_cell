@@ -46,6 +46,10 @@ models:
     deepseek:
       config_file: "providers/deepseek.yaml"
       api_key_env: "DEEPSEEK_API_KEY"
+    
+    lmstudio:
+      config_file: "providers/lmstudio.yaml"
+      api_key_env: "LM_STUDIO_API_KEY"
 
 # Agent Configuration
 agents:
